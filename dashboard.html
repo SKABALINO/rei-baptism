@@ -76,7 +76,7 @@ let tok='',I=[],R=[],M=[],P=[],EV=null,flt='all',A={P:[],I:[],R:[],M:[]},E=[],cu
 const save=t=>{tok=t;try{t?sessionStorage.setItem('party-token',t):sessionStorage.removeItem('party-token')}catch{}};
 const show=id=>{for(const x of['login','code','dash'])$(x).hidden=x!==id;$('gatecard').hidden=id==='dash'};
 const say=e=>$('err').textContent=e?(e.message||String(e)):'';
-const api=async(path,method='GET',body)=>{let r;try{r=await fetch(URL_+path,{method,headers:{apikey:KEY,...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json',Prefer:'return=minimal'},body:body&&JSON.stringify(body)})}catch{throw Error("Couldn't connect. Check your internet and try again.")}
+const api=async(path,method='GET',body)=>{let r;try{r=await fetch(URL_+path,{method,headers:{apikey:KEY,...(tok?{Authorization:'Bearer '+tok}:{}),'Content-Type':'application/json',...(path.startsWith('/rest/')?{Prefer:'return=minimal'}:{})},body:body&&JSON.stringify(body)})}catch{throw Error("Couldn't connect. Check your internet and try again.")}
  const j=await r.json().catch(()=>null);
  if(r.status===401){save('');show('login');throw Error('Please sign in again.')}
  if(!r.ok)throw Error(j?.error_description||j?.msg||(typeof j?.error==='string'?j.error:'')||j?.message||'Something went wrong. Try again.');return j};
