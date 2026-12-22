@@ -127,7 +127,7 @@ footer{background:url(img/shade.webp) center/800px,var(--red)!important;backgrou
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:26px 0 10px;border-block:3px solid var(--sun)}.way{display:flex;flex-direction:column;align-items:center;padding:22px 14px 16px}.way+.way:not([hidden]){border-left:3px solid var(--sun)}.way[hidden]{display:none}.way h4{margin:0;font-size:19px;line-height:1.3;color:var(--green)}.gift .way p{margin:4px 0 10px;font-size:15px;line-height:1.45}.way b{font-size:22px;letter-spacing:.03em;white-space:nowrap;margin-bottom:14px}.way .btn{white-space:nowrap}.way a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--deep);text-underline-offset:4px}
 @media(max-width:640px){.ways{grid-template-columns:1fr}.way+.way:not([hidden]){border-left:0;border-top:3px solid var(--sun)}}
 .gift .out{margin-top:10px}
-dialog{width:min(600px,calc(100% - 28px));max-height:86vh;overflow:auto;border:5px solid var(--sun);border-radius:26px;background:var(--cream);color:var(--ink);padding:clamp(26px,6vw,46px)}dialog::backdrop{background:#2b1a12b3}dialog h2{font-size:clamp(30px,6vw,42px);margin-bottom:14px}dialog h3{font-size:18px;color:var(--berry);margin:18px 0 2px}dialog h3~p:last-of-type{margin-top:18px}dialog form{margin-top:22px;justify-items:center}
+dialog{width:min(600px,calc(100% - 28px));max-height:86vh;overflow:auto;border:5px solid var(--sun);border-radius:26px;background:var(--cream);color:var(--ink);padding:clamp(26px,6vw,46px)}dialog::backdrop{background:#2b1a12b3}dialog h2{font-size:clamp(30px,6vw,42px);margin-bottom:14px}dialog h3{font-size:20px;color:var(--berry);margin:24px 0 6px}dialog p+p{margin-top:10px}dialog ul{margin:8px 0 12px;padding-left:22px}dialog form{margin-top:22px;justify-items:center}
 .fam{margin-top:10px;font-weight:600;color:var(--green);font-size:18px;line-height:1.6}.fam span{white-space:nowrap}
 .per{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px;gap:8px 10px;align-items:center;padding:13px 0;border-bottom:2px dashed #b69c87;margin:0;border-inline:0;border-top:0;min-inline-size:0}
 .per .nm{font-weight:600;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.per .nm small{display:block;font-weight:400;font-size:15px}
@@ -188,8 +188,9 @@ dialog{width:min(600px,calc(100% - 28px));max-height:86vh;overflow:auto;border:5
 <section class="band" id="rsvp" aria-label="Birthday RSVP"><div class="in rs"><div class="printer"><div class="slot" aria-hidden="true"></div><div class="slip"><form class="bag" id="rf"><p class="logo"><b class="tr">Trader Rei’s</b><span class="caps">Birthday RSVP</span></p><p id="who">Tap a check for everyone who’s coming and an X for anyone who can’t make it.</p>
 <div id="ppl"></div><p class="tot" id="tot" aria-live="polite" aria-atomic="true"></p>
 <label for="rd" id="diet">Food allergies or restrictions<input id="rd" name="diet" maxlength="300"></label>
-<label for="rc"><span>Phone or email <small>(optional, in case plans change)</small></span><input id="rc" name="contact" maxlength="120"></label>
-<p class="note" id="keep" hidden>Leave allergies or contact blank to keep what you sent before.</p><button class="btn" id="rb">Send RSVP</button><p class="out" id="ro" role="status"></p><button type="button" class="swap info" style="margin:-14px auto 0">How we use your info</button><p class="note pv">Preview: RSVPs start saving once the site is live.</p>
+<label for="rc"><span>Phone or email <small>(optional, in case plans change)</small></span><input id="rc" name="contact" maxlength="120" aria-describedby="rcn"></label>
+<p class="note" id="rcn" style="margin-top:-10px">We’ll only use this to reach you about Rei’s party.</p>
+<p class="note" id="keep" hidden>Leave allergies or contact blank to keep what you sent before.</p><button class="btn" id="rb">Send RSVP</button><p class="out" id="ro" role="status"></p><button type="button" class="swap info" style="margin:-14px auto 0">Privacy &amp; terms</button><p class="note pv">Preview: RSVPs start saving once the site is live.</p>
 </form></div></div></div></section>
 
 <section class="band" id="gifts" hidden><div class="gift fr">
@@ -204,19 +205,25 @@ dialog{width:min(600px,calc(100% - 28px));max-height:86vh;overflow:auto;border:5
 <form id="mf" class="two"><label class="mt" for="mt">Dear Rei,<textarea id="mt" name="message" required maxlength="2000"></textarea></label>
 <div class="side"><div class="stamp" aria-hidden="true"><img src="img/hibiscus.webp" width="620" height="628" alt=""><b>1 year</b></div>
 <label for="mn">From<input id="mn" name="name" required maxlength="100" autocomplete="name"></label>
-<button class="btn">Send message</button><button type="button" class="swap info" style="margin:-6px auto 0">How we use your info</button><p class="out" id="mo" role="status"></p><p class="note pv">Preview: messages start saving once the site is live.</p></div>
+<button class="btn">Send message</button><button type="button" class="swap info" style="margin:-6px auto 0">Privacy &amp; terms</button><p class="out" id="mo" role="status"></p><p class="note pv">Preview: messages start saving once the site is live.</p></div>
 </form></div></section>
 
 </main>
-<footer class="band un"><p class="fat">See you <span data-e="day"></span>!</p><p style="margin-top:12px"><span data-e="place"></span>. <a href="#rsvp">RSVP</a></p><p style="font-size:13px;margin-top:22px">Title font: <a href="https://www.fontspace.com/trader-joes-font-f34830">Trader Joes on FontSpace</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a></p><p style="margin-top:6px"><button type="button" class="swap info" style="color:#fff">How we use your info</button></p></footer></div>
-<dialog id="info" aria-labelledby="infoh"><h2 id="infoh" tabindex="-1" autofocus style="outline:0">How we use your info</h2>
-<p>This is a private family site for Rei’s party. We’re not a business, and we don’t sell or share your info for ads.</p>
-<h3>What we save</h3><p>Your RSVP and the names on your invite, any food allergies or contact info you add, and your message to Rei.</p>
-<h3>Why</h3><p>To plan the food and seating, reach you if plans change, and keep your message for Rei.</p>
-<h3>Who can see it</h3><p>Rei’s parents see everything. Anyone who types a name from your invite can see your family’s names and whether you’re coming, but not your allergies, contact info or message.</p>
-<h3>Where it’s kept</h3><p>In a private guest list run on a service called Supabase. Your browser also remembers your name so your invite opens next time. If someone types names that aren’t on the list, we briefly keep their internet address to stop guessing.</p>
-<h3>Change or delete it</h3><p>Update your RSVP here anytime, or text Rei’s parents and we’ll delete your info.</p>
-<p>Ugift and Zelle gifts happen in their own apps, under their own terms.</p>
+<footer class="band un"><p class="fat">See you <span data-e="day"></span>!</p><p style="margin-top:12px"><span data-e="place"></span>. <a href="#rsvp">RSVP</a></p><p style="font-size:13px;margin-top:22px">Title font: <a href="https://www.fontspace.com/trader-joes-font-f34830">Trader Joes on FontSpace</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a></p><p style="margin-top:6px"><button type="button" class="swap info" style="color:#fff">Privacy &amp; terms</button></p></footer></div>
+<dialog id="info" aria-labelledby="infoh"><h2 id="infoh" tabindex="-1" autofocus style="outline:0">Privacy &amp; terms</h2>
+<p>This is a private family site for Rei’s party, not a business.</p>
+<h3>Privacy policy</h3>
+<p><strong>What we save:</strong> your RSVP and the names on your invite, any food allergies, phone number or email you add, and your message to Rei.</p>
+<p><strong>Your phone number or email:</strong> it’s optional. We only use it to reach you about Rei’s party. We don’t send marketing, and we don’t sell or share it for ads.</p>
+<p><strong>Everything else:</strong> we use it to plan the food and seating, and to keep your message for Rei.</p>
+<p><strong>Who can see it:</strong> Rei’s parents see everything. Anyone who types a name from your invite can see your family’s names and whether you’re coming, but not your allergies, phone, email or message.</p>
+<p><strong>Where it’s kept:</strong> in a private guest list run on a service called Supabase. Your browser also remembers your name so your invite opens next time. If someone types names that aren’t on the list, we briefly keep their internet address to stop guessing.</p>
+<p><strong>Change or delete it:</strong> update your RSVP here anytime, or text Rei’s parents and we’ll delete your info.</p>
+<h3>Terms of use</h3>
+<p>This site is for invited guests. By using it, you agree to:</p>
+<ul><li>RSVP only for the people on your invite</li><li>Keep the party details, gift code and phone number private</li><li>Keep messages to Rei kind, since she’ll read them one day</li></ul>
+<p>Party details can change, so check back before the day. Ugift and Zelle gifts happen in their own apps, under their own terms.</p>
+<p>Last updated December 22, 2026</p>
 <form method="dialog"><button class="btn">Close</button></form></dialog>
 
 <script>{
